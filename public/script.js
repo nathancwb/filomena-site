@@ -19,6 +19,9 @@ function initAll() {
     // Counter Animation
     initCounters();
 
+    // Anti-spam + campos limpos no RD (antes do handler de envio)
+    initFormGuard();
+
     // Form Handler
     initForm();
 
@@ -153,6 +156,69 @@ function animateCounter(element) {
 
     requestAnimationFrame(update);
 }
+
+// ==========================================
+// FORM GUARD (anti-spam + RD Station limpo)
+// ==========================================
+// O script do RD Station lê o formulário no clique do botão, antes do nosso
+// handler, e só envia se form.checkValidity() for true. Por isso:
+// 1. Campos internos do Web3Forms perdem o `name` (o RD ignora campo sem nome)
+//    e voltam para o envio pelo evento `formdata`.
+// 2. Robô e golpe deixam o formulário inválido: o RD não recebe nada e o
+//    navegador não dispara o submit.
+const FORM_MIN_FILL_MS = 3000;
+const SPAM_MESSAGE_PATTERN = /business (manager|portfolio|suite)|view[- ]only access|meta ads setup|management fees|vilarisarchive/i;
+const W3F_FIELDS = ['access_key', 'subject', 'from_name'];
+
+function initFormGuard() {
+    document.querySelectorAll('form[action*="web3forms"]:not([data-guard])').forEach(form => {
+        form.setAttribute('data-guard', 'true');
+        form.dataset.guardStart = String(Date.now());
+
+        W3F_FIELDS.forEach(field => {
+            const input = form.querySelector(`input[name="${field}"]`);
+            if (!input) return;
+            input.dataset.w3f = field;
+            input.removeAttribute('name');
+        });
+
+        const honeypot = form.querySelector('#b_website');
+        if (honeypot) honeypot.removeAttribute('name');
+
+        // Devolve os campos internos ao FormData (Web3Forms) e dá rótulo
+        // legível à mensagem no e-mail.
+        form.addEventListener('formdata', (e) => {
+            form.querySelectorAll('[data-w3f]').forEach(input => e.formData.set(input.dataset.w3f, input.value));
+            const msg = e.formData.get('cf_mensagem');
+            if (msg !== null) {
+                e.formData.delete('cf_mensagem');
+                e.formData.set('Mensagem', msg);
+            }
+        });
+    });
+}
+
+function checkFormGuard(form) {
+    const honeypot = form.querySelector('#b_website');
+    const tooFast = Date.now() - Number(form.dataset.guardStart || 0) < FORM_MIN_FILL_MS;
+    const isBot = tooFast || Boolean(honeypot && honeypot.value);
+    // Campo oculto: o navegador bloqueia o envio sem mostrar aviso.
+    if (honeypot) honeypot.setCustomValidity(isBot ? 'spam' : '');
+
+    const message = form.querySelector('textarea');
+    if (message) {
+        const isScam = SPAM_MESSAGE_PATTERN.test(message.value);
+        message.setCustomValidity(isScam ? 'Não foi possível enviar esta mensagem. Fale com a gente pelo WhatsApp.' : '');
+    }
+}
+
+// Fase de captura no document: roda antes do listener do RD no botão.
+// Enter no campo também gera clique no botão de envio.
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('button[type="submit"], input[type="submit"]');
+    const form = btn && btn.form;
+    if (form && form.hasAttribute('data-guard')) checkFormGuard(form);
+}, true);
 
 // ==========================================
 // FORM HANDLER
