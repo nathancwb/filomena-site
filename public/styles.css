@@ -2706,7 +2706,7 @@ div[aria-label="cookieconsent"],
     align-items: center;
     gap: 0;
     width: max-content;
-    animation: clients-scroll 35s linear infinite;
+    animation: clients-scroll 51s linear infinite; /* ~2,7s por logo (19 logos) */
 }
 
 .clients-strip__track:hover {
@@ -2768,12 +2768,6 @@ div[aria-label="cookieconsent"],
 }
 .item-grampola:hover .client-logo-img {
     transform: scale(2.1);
-}
-
-/* Jogo Real - Quadrada/Redonda */
-.item-jogoreal .client-logo-img {
-    max-height: 80px;
-    max-width: 150px;
 }
 
 /* Masotti */
@@ -2866,6 +2860,18 @@ div[aria-label="cookieconsent"],
     transform: scale(1.58);
 }
 
+/* Logos já recortados (sem margem): só limitar o tamanho */
+.item-vitalmais .client-logo-img,
+.item-triplos .client-logo-img,
+.item-conecta .client-logo-img,
+.item-mri .client-logo-img,
+.item-autolab .client-logo-img,
+.item-gorila .client-logo-img,
+.item-rapido .client-logo-img {
+    max-height: 72px;
+    max-width: 180px;
+}
+
 /* Responsividade Mobile – Faixa de clientes (exatamente 2 logos visíveis simultaneamente) */
 @media (max-width: 768px) {
     .clients-strip::before,
@@ -2896,10 +2902,6 @@ div[aria-label="cookieconsent"],
         max-height: 38px;
         max-width: 125px;
         transform: scale(1.4);
-    }
-    .item-jogoreal .client-logo-img {
-        max-height: 36px;
-        max-width: 100px;
     }
     .item-masotti .client-logo-img {
         max-height: 36px;
