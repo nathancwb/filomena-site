@@ -10,6 +10,35 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   <meta name="google-site-verification" content={gscVerification} />
 )}
 
+<!-- Origem do lead: guarda a primeira entrada da sessao (o gclid some ao navegar) -->
+<script is:inline>
+  (function () {
+    var KEY = 'filomena_origem';
+    var guardada = null;
+    try { guardada = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    var q = new URLSearchParams(location.search);
+    var googleAds = q.get('gclid') || q.get('gbraid') || q.get('wbraid');
+    var temCampanha = googleAds || q.get('fbclid') || q.get('utm_source');
+    if (!guardada || temCampanha) {
+      var ref = '';
+      try { ref = new URL(document.referrer).hostname; } catch (e) {}
+      if (ref === location.hostname) ref = '';
+      var busca = /(^|\.)(google|bing|yahoo|duckduckgo)\./.test(ref);
+      guardada = {
+        utm_source: q.get('utm_source') || (googleAds ? 'google' : q.get('fbclid') ? 'meta' : ref || 'direto'),
+        utm_medium: q.get('utm_medium') || (googleAds ? 'cpc' : q.get('fbclid') ? 'social' : busca ? 'organico' : ref ? 'referencia' : 'nenhum'),
+        utm_campaign: q.get('utm_campaign') || 'nenhuma',
+        utm_content: q.get('utm_content') || '',
+        utm_term: q.get('utm_term') || '',
+        gclid: googleAds || '',
+        pagina_entrada: location.pathname
+      };
+      try { sessionStorage.setItem(KEY, JSON.stringify(guardada)); } catch (e) {}
+    }
+    window.filomenaOrigem = guardada;
+  })();
+</script>
+
 {gtmId && (
   <!-- Google Tag Manager -->
   <script is:inline define:vars={{ gtmId }}>

@@ -1023,6 +1023,9 @@
         const form = document.getElementById('leadWizardForm');
         const successScreen = document.getElementById('leadSuccessScreen');
         if (!modal || !form) return;
+        // astro:page-load tambem dispara na primeira carga; sem a trava o envio sai em dobro
+        if (form.dataset.wizardInit) return;
+        form.dataset.wizardInit = 'true';
 
         let currentStep = 1;
 
@@ -1262,13 +1265,8 @@
                 submitBtn.innerHTML = '<span>Processando envio...</span>';
             }
 
-            const urlParams = new URLSearchParams(window.location.search);
             const utms = {
-                utm_source: urlParams.get('utm_source') || 'direto',
-                utm_medium: urlParams.get('utm_medium') || 'nenhum',
-                utm_campaign: urlParams.get('utm_campaign') || 'nenhuma',
-                utm_content: urlParams.get('utm_content') || '',
-                utm_term: urlParams.get('utm_term') || '',
+                ...window.filomenaOrigem,
                 pagina_conversao: window.location.href,
                 data_envio: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
             };
