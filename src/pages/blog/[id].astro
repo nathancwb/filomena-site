@@ -16,6 +16,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// Google corta titulo perto de 60 caracteres e descricao perto de 155
+const seoTitle = post.data.title.length > 38 ? post.data.title : `${post.data.title} | Filomena Propaganda`;
+const desc = (post.data.description || '').replace(/\s+/g, ' ').trim();
+const seoDescription = desc.length > 155 ? `${desc.slice(0, 152).replace(/\s+\S*$/, '')}...` : desc;
 const author = getAuthorInfo(post.data.author, post.data.author_linkedin, post.data.author_role);
 
 // Posts relacionados reais (exclui o atual, mais recentes primeiro)
@@ -47,8 +51,8 @@ const share = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content={post.data.description}>
-    <title>{post.data.title} | Filomena Propaganda</title>
+    <meta name="description" content={seoDescription}>
+    <title>{seoTitle}</title>
     <link rel="canonical" href={`https://www.filomenapropaganda.com.br/blog/${post.id}/`} />
     <link rel="alternate" type="text/markdown" href="/blog.md" />
 

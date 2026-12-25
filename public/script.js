@@ -194,6 +194,9 @@ function initFormGuard() {
                 e.formData.delete('cf_mensagem');
                 e.formData.set('Mensagem', msg);
             }
+            Object.entries(window.filomenaOrigem || {}).forEach(([campo, valor]) => {
+                if (valor) e.formData.set(campo, valor);
+            });
         });
     });
 }
