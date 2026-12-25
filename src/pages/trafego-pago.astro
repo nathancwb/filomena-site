@@ -3,6 +3,28 @@ import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '../components/Analytics.astro';
 import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
+const faq = [
+  { q: 'Quanto preciso investir em anúncios por mês?', a: 'Para pequenas e médias empresas da região, recomendamos verba de mídia a partir de R$ 1.500 a R$ 3.000 por mês. O valor ideal depende do seu segmento, do ticket médio e da concorrência na sua cidade. Com menos do que isso, os testes demoram a mostrar o que funciona.' },
+  { q: 'A verba dos anúncios está incluída no valor da agência?', a: 'São valores diferentes. A verba de mídia é o que o Google e a Meta cobram para exibir os anúncios. O trabalho da agência é planejar, criar, medir e melhorar as campanhas. Na proposta, os dois aparecem separados.' },
+  { q: 'É melhor anunciar no Google ou no Instagram?', a: 'Depende de como o seu cliente compra. O Google funciona melhor quando a pessoa já procura o que você vende. O Instagram e o Facebook funcionam melhor para apresentar a marca a quem ainda não está procurando. Muitas empresas usam os dois, cada um com uma função.' },
+  { q: 'Em quanto tempo os anúncios dão resultado?', a: 'Os primeiros cliques e contatos podem chegar logo depois que a campanha entra no ar. O custo por contato costuma ficar mais previsível depois das primeiras semanas, quando já há dados para comparar anúncios, públicos e palavras-chave. Nenhuma agência séria garante um número antes de testar.' },
+  { q: 'Em quais canais a Filomena anuncia?', a: 'No Google Ads (Pesquisa, Performance Max, Display e YouTube), no Meta Ads (Instagram e Facebook) e no LinkedIn Ads, indicado para empresas que vendem para outras empresas.' },
+  { q: 'Vocês atendem só São Carlos?', a: 'Não. Atendemos presencialmente em São Carlos e região, como Araraquara e Ribeirão Preto, e de forma remota em todo o Brasil.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Gestão de Tráfego Pago',
+      serviceType: 'Gestão de anúncios no Google Ads, Meta Ads e LinkedIn Ads',
+      provider: { '@type': 'AdvertisingAgency', name: 'Filomena Propaganda', url: 'https://www.filomenapropaganda.com.br' },
+      areaServed: ['São Carlos', 'Araraquara', 'Ribeirão Preto', 'Brasil'],
+      description: 'Planejamento, criação, medição e melhoria contínua de campanhas de anúncios para pequenas e médias empresas.',
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -13,8 +35,8 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão de Tráfego Pago em São Carlos e SP | Filomena</title>
-    <meta name="description" content="Gestão profissional de anúncios no Google Ads, Meta Ads (Instagram/Facebook) e LinkedIn Ads. Otimize seu CAC e escale vendas com a Filomena Propaganda.">
+    <title>Gestão de Tráfego Pago em São Carlos | Filomena</title>
+    <meta name="description" content="Gestão de tráfego pago em São Carlos: anúncios no Google, Instagram e Facebook para gerar contatos de clientes. Veja como funciona e quanto investir.">
 
     <link rel="canonical" href="https://www.filomenapropaganda.com.br/trafego-pago/" />
     <link rel="alternate" hreflang="pt-BR" href="https://www.filomenapropaganda.com.br/trafego-pago/" />
@@ -22,53 +44,14 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <link rel="alternate" type="text/markdown" href="/trafego-pago.md" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gestão de Tráfego Pago em São Carlos e SP | Filomena" />
-    <meta property="og:description" content="Campanhas de Google Ads e Meta Ads com foco em ROI, conversão de leads e inteligência analítica de dados." />
+    <meta property="og:title" content="Gestão de Tráfego Pago em São Carlos | Filomena" />
+    <meta property="og:description" content="Gestão de tráfego pago em São Carlos: anúncios no Google, Instagram e Facebook para gerar contatos de clientes. Veja como funciona e quanto investir." />
     <meta property="og:url" content="https://www.filomenapropaganda.com.br/trafego-pago/" />
     <meta property="og:site_name" content="Filomena Propaganda" />
     <meta property="og:image" content="https://www.filomenapropaganda.com.br/assets/images/og-preview.png" />
     <meta property="og:locale" content="pt_BR" />
 
-    <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "name": "Gestão de Tráfego Pago e Performance",
-          "serviceType": "Paid Media Management Services",
-          "provider": {
-            "@type": "AdvertisingAgency",
-            "name": "Filomena Propaganda",
-            "url": "https://www.filomenapropaganda.com.br"
-          },
-          "areaServed": "BR",
-          "description": "Gestão estratégica de campanhas de anúncios em Google Ads, Meta Ads (Instagram e Facebook) e LinkedIn Ads, com testes A/B e otimização contínua de CAC."
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Qual o valor mínimo recomendado para investir em anúncios?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "O valor varia de acordo com o segmento, ticket médio e mercado geográfico. Recomendamos orçamentos de mídia a partir de R$ 1.500 a R$ 3.000/mês para PMEs regionais, permitindo testes estatísticos consistentes e tração real nas conversões."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Em quais canais a Filomena veicula os anúncios?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Operamos nos principais canais de mídia paga: Google Ads (Rede de Pesquisa, Performance Max, Display e YouTube), Meta Ads (Instagram Feed, Stories e Reels, Facebook Ads) e LinkedIn Ads para mercados B2B."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
     <link rel="stylesheet" href="/styles.css">
 </head>
@@ -105,68 +88,177 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <main>
         <section class="page-hero">
             <div class="container">
-                <span class="section__tag fade-in">Performance &amp; Mídia</span>
-                <h1 class="page-hero__title fade-in">Gestão de Tráfego Pago</h1>
+                <span class="section__tag fade-in">Google Ads, Instagram e Facebook</span>
+                <h1 class="page-hero__title fade-in">Gestão de Tráfego Pago em São Carlos</h1>
                 <p class="page-hero__description fade-in">
-                    Anúncios otimizados no Google Ads e Meta Ads com foco implacável em conversão, dados reais e retorno sobre o investimento.
+                    Seu anúncio na frente de quem pode comprar de você. Planejamos, criamos e acompanhamos as campanhas para transformar verba em contatos de clientes.
                 </p>
-                <div style="margin-top: var(--space-xl); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="/contato/" class="btn btn--primary">Analisar Minhas Campanhas</a>
-                    <a href="/portfolio/" class="btn btn--outline">Ver Cases de Sucesso</a>
+                <div style="margin-top: var(--space-xl); display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#abrir-formulario" class="btn btn--primary js-open-modal">Pedir diagnóstico gratuito</a>
+                    <a href="#resultados" class="btn btn--outline">Ver resultados</a>
                 </div>
             </div>
         </section>
 
-        <!-- Canais -->
         <section class="section">
             <div class="container">
                 <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">Canais Estratégicos</span>
-                    <h2 class="section__title fade-in">Onde colocamos sua marca em destaque</h2>
+                    <span class="section__tag fade-in">O problema</span>
+                    <h2 class="section__title fade-in">Você anuncia e não sabe o que voltou?</h2>
+                    <p class="section__description fade-in">Impulsionar uma publicação é fácil. Difícil é saber qual anúncio trouxe cliente e qual só gastou dinheiro.</p>
                 </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Muito clique, pouco contato</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">A campanha aparece para buscas que não têm relação com o que você vende. A verba acaba e o telefone não toca.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Contato que não compra</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Chega mensagem, mas de quem não tem perfil ou não pode pagar. O anúncio promete uma coisa e a página mostra outra.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Relatório que não responde</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Alcance e curtida enchem a tela, mas ninguém diz quanto custou cada contato nem de onde ele veio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+        <section class="section section--alt">
+            <div class="container">
+                <div class="section__header section__header--center">
+                    <span class="section__tag fade-in">Canais</span>
+                    <h2 class="section__title fade-in">Onde o seu anúncio aparece</h2>
+                    <p class="section__description fade-in">Cada canal tem uma função. Escolhemos conforme o jeito como o seu cliente compra.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
                         <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Google Ads</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Capture a demanda ativa no exato instante em que o cliente pesquisa pelo seu serviço no Google, no YouTube e no Google Maps.</p>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Para quem já está procurando. Seu anúncio aparece na hora em que a pessoa pesquisa o seu serviço no Google, no YouTube ou no Maps.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Instagram e Facebook</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Para quem ainda não conhece você. Vídeos e carrosséis apresentam a marca, despertam interesse e levam a pessoa para o WhatsApp ou para o site.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">LinkedIn Ads</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Para quem vende para empresas. Dá para escolher o público por cargo, setor e tamanho da empresa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section__header section__header--center">
+                    <span class="section__tag fade-in">Como funciona</span>
+                    <h2 class="section__title fade-in">Do diagnóstico ao relatório, em 4 etapas</h2>
+                    <p class="section__description fade-in">É o mesmo <a href="/metodologia/">método que usamos em todos os projetos</a>, aplicado aos anúncios.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">1. Entender o negócio</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Olhamos o que você vende, quem compra, quem concorre com você e o que acontece depois que o contato chega.</p>
                     </div>
                     <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Meta Ads (Instagram &amp; Facebook)</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Criativos em vídeo e carrossel de alto impacto que geram desejo, despertam interesse e direcionam leads qualificados para o WhatsApp.</p>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Definir a mensagem</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Decidimos o que dizer, para quem e em qual canal. Anúncio sem uma proposta clara só deixa o clique mais caro.</p>
                     </div>
                     <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">LinkedIn Ads &amp; B2B</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Segmentação precisa por cargo, setor empresarial e tamanho de empresa para alcançar tomadores de decisão em vendas corporativas.</p>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">3. Criar e colocar no ar</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Nossa equipe cria os anúncios e a página de destino, e configura a medição de formulários e cliques no WhatsApp.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">4. Medir e melhorar</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Acompanhamos os números no dia a dia, testamos versões e fazemos uma reunião mensal para mostrar o que funcionou.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--alt" id="resultados">
+            <div class="container">
+                <div class="section__header section__header--center">
+                    <span class="section__tag fade-in">Resultados</span>
+                    <h2 class="section__title fade-in">Números de campanhas que fizemos</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">MBA em IA e Big Data da USP</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Mais de 2.400 contatos gerados e mais de 270 alunos matriculados.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Grampola Peças Automotivas</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Mais de 3.200 cliques no Google Ads, com 63 mil impressões, e mais de 1.800 cliques no Facebook Ads, com 378 mil impressões.</p>
+                    </div>
+                </div>
+                <p class="section__description fade-in" style="text-align: center; margin: var(--space-xl) auto 0;">Cada mercado tem um custo. Esses números mostram o que já fizemos e não são promessa de resultado para o seu negócio.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section__header section__header--center">
+                    <span class="section__tag fade-in">Investimento</span>
+                    <h2 class="section__title fade-in">Quanto custa fazer tráfego pago</h2>
+                    <p class="section__description fade-in">Existem dois custos, e eles não se misturam.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">A verba dos anúncios</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">É o que você paga ao Google e à Meta. Para pequenas e médias empresas da região, recomendamos começar com R$ 1.500 a R$ 3.000 por mês.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">O trabalho da agência</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Varia conforme os canais, a quantidade de peças e o que mais entra no projeto. Depois do diagnóstico, você recebe uma proposta com tudo separado.</p>
+                    </div>
+                </div>
+                <p class="section__description fade-in" style="text-align: center; margin: var(--space-xl) auto 0;">Quer comparar valores? Leia <a href="/blog/2026-12-24-quanto-custa-uma-agencia-de-marketing/">quanto custa uma agência de marketing</a>.</p>
+            </div>
+        </section>
+
+        <section class="section section--alt">
+            <div class="container">
+                <div class="section__header section__header--center">
+                    <span class="section__tag fade-in">Para quem é</span>
+                    <h2 class="section__title fade-in">Quando vale a pena, e quando ainda não</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Vale a pena se</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Você já vende, consegue atender mais clientes, tem quem responda rápido no WhatsApp e pode manter a verba por alguns meses.</p>
+                    </div>
+                    <div class="fade-in" style="background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Melhor esperar se</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Sua marca ainda não deixa claro por que alguém deveria escolher você. Nesse caso, comece pelo <a href="/branding/">posicionamento da marca</a>. O anúncio rende mais depois.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- FAQ -->
-        <section class="section section--alt">
+        <section class="section">
             <div class="container">
                 <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">Perguntas Frequentes</span>
-                    <h2 class="section__title fade-in">Tudo sobre Tráfego Pago</h2>
+                    <span class="section__tag fade-in">Perguntas frequentes</span>
+                    <h2 class="section__title fade-in">Dúvidas sobre tráfego pago</h2>
                 </div>
                 <div class="faq-grid fade-in">
-                    <details class="faq-item">
-                        <summary class="faq-item__question">Qual o valor mínimo recomendado para investir em anúncios?</summary>
-                        <p class="faq-item__answer">O valor varia de acordo com o segmento, ticket médio e mercado geográfico. Recomendamos orçamentos de mídia a partir de R$ 1.500 a R$ 3.000/mês para PMEs regionais, permitindo testes estatísticos consistentes e tração real nas conversões.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary class="faq-item__question">Em quais canais a Filomena veicula os anúncios?</summary>
-                        <p class="faq-item__answer">Operamos nos principais canais de mídia paga: Google Ads (Rede de Pesquisa, Performance Max, Display e YouTube), Meta Ads (Instagram Feed, Stories e Reels, Facebook Ads) e LinkedIn Ads para mercados B2B.</p>
-                    </details>
+                    {faq.map((f) => (
+                        <details class="faq-item">
+                            <summary class="faq-item__question">{f.q}</summary>
+                            <p class="faq-item__answer">{f.a}</p>
+                        </details>
+                    ))}
                 </div>
             </div>
         </section>
 
         <section class="section cases" style="text-align: center;">
             <div class="container">
-                <h2 class="section__title fade-in" style="color: var(--white);">Pronto para escalar seu faturamento?</h2>
-                <p class="section__description fade-in" style="color: var(--gray-400); margin-bottom: var(--space-2xl);">Converse com nossos gestores de tráfego e estruture campanhas de alta conversão.</p>
-                <a href="/contato/" class="btn btn--primary fade-in">Solicitar Proposta de Tráfego</a>
+                <h2 class="section__title fade-in" style="color: var(--white);">Descubra onde sua verba está indo</h2>
+                <p class="section__description fade-in" style="color: var(--gray-400); margin-bottom: var(--space-2xl);">Conte sobre o seu negócio em 4 passos rápidos. Nossa equipe analisa e responde com um caminho.</p>
+                <a href="#abrir-formulario" class="btn btn--primary fade-in js-open-modal">Pedir diagnóstico gratuito</a>
             </div>
         </section>
     </main>
