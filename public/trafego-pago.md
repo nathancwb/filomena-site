@@ -1,15 +1,27 @@
-# Gestão de Tráfego Pago | Filomena Propaganda
+# Gestão de Tráfego Pago em São Carlos | Filomena Propaganda
 
-> Campanhas de anúncios em Google Ads, Meta Ads (Instagram/Facebook) e LinkedIn Ads com foco em redução de CAC e escala de vendas.
+> Planejamento, criação e acompanhamento de anúncios no Google, Instagram, Facebook e LinkedIn para gerar contatos de clientes.
 
 - **Agência:** Filomena Propaganda
 - **URL Canônica:** https://www.filomenapropaganda.com.br/trafego-pago/
 
-## Nossas Frentes de Mídia Paga
-- **Google Ads:** Rede de Pesquisa (Search), Display, Performance Max e YouTube Ads.
-- **Meta Ads:** Anúncios no Instagram (Feed, Stories, Reels) e Facebook Ads com foco em conversão no WhatsApp e site.
-- **LinkedIn Ads:** Mídia segmentada para empresas B2B e captação de tomadores de decisão corporativos.
-- **Analytics & BI:** Testes A/B, otimização de taxas de conversão e dashboards em tempo real.
+## Canais
+- **Google Ads:** Pesquisa, Performance Max, Display e YouTube.
+- **Meta Ads:** Instagram e Facebook.
+- **LinkedIn Ads:** para empresas que vendem para outras empresas.
+
+## Como funciona
+1. Entender o negócio
+2. Definir a mensagem
+3. Criar e colocar no ar
+4. Medir e melhorar, com reunião mensal
+
+## Investimento
+- Verba de mídia recomendada para PMEs da região: a partir de R$ 1.500 a R$ 3.000 por mês. O trabalho da agência é cobrado à parte.
+
+## Resultados
+- MBA em IA e Big Data da USP: mais de 2.400 contatos e mais de 270 matriculados.
+- Grampola Peças Automotivas: mais de 3.200 cliques no Google Ads e mais de 1.800 no Facebook Ads.
 
 ## Contato
 - Telefone / WhatsApp: +55 (16) 3415-4110

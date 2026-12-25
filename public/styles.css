@@ -3852,3 +3852,53 @@ h1, h2, h3, h4, h5, h6 {
 
 
 
+
+/* Links dentro de textos e tabelas dos artigos */
+.section__description a,
+.section .container p a:not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+main article table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-xl) 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+main article :is(th, td) {
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+main article table th {
+    background: #59266d;
+    color: #fff;
+}
+
+.conta {
+    border: 3px solid #17121a;
+    box-shadow: 10px 10px 0 #ffd400;
+    margin: var(--space-xl) 10px var(--space-2xl) 0;
+}
+
+.conta p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 !important;
+    padding: 0.9rem 1.25rem;
+}
+
+.conta p + p {
+    border-top: 1px solid var(--gray-300);
+}
+
+.conta p:last-child {
+    background: #ffd400;
+    border-top: 3px solid #17121a;
+    font-size: 1.25em;
+}
