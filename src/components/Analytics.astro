@@ -112,7 +112,6 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       if (el.closest('.lead-modal, #leadWizardModal')) return 'Formulario de diagnostico';
       if (el.closest('footer')) return 'Rodape';
       if (el.closest('header, nav')) return 'Menu';
-      if (el.closest('.barra-movel')) return 'Barra do celular';
       if (el.classList.contains('whatsapp-btn')) return 'Botao flutuante';
       var secao = el.closest('section, article');
       var titulo = secao && secao.querySelector('h1, h2, h3');
@@ -132,7 +131,7 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
         window.filomenaEvento('click_phone', { cta_location: dados.cta_location });
       } else if (href.indexOf('mailto:') === 0) {
         window.filomenaEvento('click_email', { cta_location: dados.cta_location });
-      } else if (el.type !== 'submit' && el.matches('.btn, [class*="btn--"], .js-open-modal, .js-open-diagnostico, a[href^="#abrir-"], .barra-movel__cta, .service__title a, a[href="#diagnostico"]')) {
+      } else if (el.type !== 'submit' && el.matches('.btn, [class*="btn--"], .js-open-modal, .js-open-diagnostico, a[href^="#abrir-"], .service__title a, a[href="#diagnostico"]')) {
         window.filomenaEvento('cta_click', dados);
       }
     }, true);

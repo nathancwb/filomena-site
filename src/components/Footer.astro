@@ -4,7 +4,6 @@ import '../styles/celular.css';
 
 const caminho = Astro.url.pathname.replace(/\/?$/, '/');
 const ingles = ['/about/', '/contact/', '/privacy/'].includes(caminho);
-const vagas = caminho === '/trabalhe-conosco/';
 const influencia = caminho === '/marketing-de-influencia/';
 const assunto = {
     '/branding/': 'branding e identidade visual',
@@ -106,21 +105,10 @@ const icone = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
     </div>
 </footer>
 
-<!-- Contato rapido: botao flutuante no computador, barra fixa no celular -->
+<!-- WhatsApp flutuante -->
 <a href={whatsapp} class="whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icone}></path></svg>
 </a>
-{!vagas && (
-    <div class="barra-movel">
-        <a href={whatsapp} class="barra-movel__zap" target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icone}></path></svg>
-            WhatsApp
-        </a>
-        {ingles
-            ? <a href="/contact/" class="barra-movel__cta">Contact us</a>
-            : <a href="#abrir-formulario" class="barra-movel__cta js-open-modal">Diagnóstico gratuito</a>}
-    </div>
-)}
 
 <style>
     .social-btn:hover {

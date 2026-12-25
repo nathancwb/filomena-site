@@ -1,44 +1,11 @@
 /* Tudo o que muda no celular, em todas as paginas. Carregado pelo Footer.astro. */
 
-.barra-movel { display: none; }
-
 @media (max-width: 768px) {
-    /* ---------- Contato sempre a mao ---------- */
-    body .whatsapp-btn { display: none; }
-
-    .barra-movel {
-        position: fixed;
-        inset: auto 0 0;
-        z-index: 998;
-        display: grid;
-        grid-template-columns: 1fr 1.35fr;
-        gap: 8px;
-        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-        background: #fff;
-        border-top: 1px solid #e6dfea;
-        transition: transform .2s ease;
-    }
-    .barra-movel a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 52px;
-        padding: 0 8px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 1rem;
-        line-height: 1.1;
-        text-align: center;
-    }
-    .barra-movel__zap { background: #0b7a3b; color: #fff; }
-    .barra-movel__cta { background: #ffd400; color: #17121a; }
-    /* Teclado aberto: sai da frente do campo */
-    body:has(input:not([type="radio"]):not([type="checkbox"]):focus, textarea:focus, select:focus) .barra-movel { transform: translateY(110%); }
+    body .whatsapp-btn { width: 52px; height: 52px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
 
     /* ---------- Menu ---------- */
     body .menu-toggle { width: 48px; height: 48px; margin-right: -8px; padding: 0 8px; }
-    body .nav__list.show { bottom: calc(73px + env(safe-area-inset-bottom)); padding: 1rem 1.5rem; gap: 0; overflow-y: auto; }
+    body .nav__list.show { bottom: 0; padding: 1rem 1.5rem; gap: 0; overflow-y: auto; }
     body .nav__list.show li { border-bottom: 1px solid rgba(255, 255, 255, .16); }
     body .nav__list.show .nav__link { display: flex; align-items: center; min-height: 58px; font-size: 1.375rem; }
     body .nav__list.show .nav__link::after { display: none; }
@@ -70,7 +37,7 @@
     body .contact__form, body .influencia-form-clean { padding: 1.25rem; }
 
     /* ---------- Rodape ---------- */
-    body .footer { padding: 2.5rem 0 calc(92px + env(safe-area-inset-bottom)); }
+    body .footer { padding: 2.5rem 0 calc(84px + env(safe-area-inset-bottom)); }
     body .footer__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; margin-bottom: 1.5rem; }
     body .footer__grid > :first-child, body .footer__grid > :last-child { grid-column: 1 / -1; }
     body .footer__links li { margin-bottom: 0 !important; }
