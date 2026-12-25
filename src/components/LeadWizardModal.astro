@@ -323,6 +323,7 @@
                 </svg>
                 <span>Seus dados estão protegidos pela LGPD. Sem spam.</span>
             </div>
+            <p class="lead-modal-zap">Prefere conversar? <a href="https://api.whatsapp.com/send?phone=551634154110&text=Ol%C3%A1!%20Estou%20no%20site%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chame no WhatsApp</a></p>
         </form>
 
         <!-- TELA DE SUCESSO (ESTÁTICA, NUNCA DESCONFIGURA O CSS) -->
@@ -968,45 +969,48 @@
     text-decoration: underline;
 }
 
-/* Responsivo Mobile */
+.lead-modal-zap {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.lead-modal-zap a {
+    color: #59266d;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Celular: ocupa a tela inteira, uma pergunta por vez, sem zoom ao digitar */
 @media (max-width: 640px) {
+    #leadWizardModal { padding: 0; align-items: stretch; }
+
     .lead-modal-container {
-        padding: 1.5rem 1.25rem;
-        border-radius: 16px;
-    }
-
-    .lead-step-title {
-        font-size: 1rem;
-    }
-
-    .lead-budget-options {
-        grid-template-columns: 1fr;
-    }
-
-    .lead-quiz-card {
-        padding: 10px 12px;
-        gap: 10px;
-    }
-
-    .lead-card-title {
-        font-size: 0.8rem;
-    }
-
-    .lead-card-desc {
-        font-size: 0.7rem;
-    }
-
-    .lead-step-actions {
-        flex-direction: column-reverse;
-        gap: 0.5rem;
-    }
-
-    .lead-btn-back,
-    .lead-btn-primary,
-    .lead-btn-submit {
+        padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        border-radius: 0;
         width: 100%;
-        justify-content: center;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
     }
+
+    .lead-modal-header { padding-right: 3.25rem; min-height: 44px; display: flex; align-items: center; margin-bottom: 0.5rem; }
+    .lead-modal-badge { font-size: 0.75rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+    .lead-modal-close { width: 44px; height: 44px; top: 1rem; right: 1rem; }
+    .lead-progress-wrapper { margin-bottom: 1.25rem; }
+    .lead-step-num { display: none; }
+    .lead-step-kicker { font-size: 0.8125rem; }
+    .lead-step-title { font-size: 1.375rem; line-height: 1.2; }
+    .lead-step-subtext { font-size: 0.9375rem; }
+    .lead-budget-options { grid-template-columns: 1fr; }
+    .lead-quiz-card { padding: 14px; gap: 12px; min-height: 60px; align-items: center; }
+    .lead-card-title { font-size: 1rem; line-height: 1.25; }
+    .lead-card-desc { display: none; }
+    .lead-modal-form input:not([type="radio"]):not([type="checkbox"]) { font-size: 16px; min-height: 52px; }
+    .lead-step-actions { flex-direction: column-reverse; gap: 0.25rem; }
+    .lead-btn-back, .lead-btn-primary, .lead-btn-submit { width: 100%; min-height: 52px; justify-content: center; font-size: 1rem; }
+    .lead-modal-zap a { display: inline-block; padding: 10px 4px; }
 }
 </style>
 
@@ -1121,8 +1125,11 @@
 
             const activeStepEl = form.querySelector(`.lead-step[data-step="${n}"]`);
             if (activeStepEl) {
+                const caixa = modal.querySelector('.lead-modal-container');
+                if (caixa) caixa.scrollTop = 0;
+                // No celular o foco abriria o teclado por cima da pergunta
                 const input = activeStepEl.querySelector('input:not([type="radio"]):not([type="checkbox"])');
-                if (input) input.focus();
+                if (input && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
             }
         }
 
@@ -1240,8 +1247,18 @@
                 if (input.type === 'radio') {
                     card.closest('.lead-quiz-cards')?.querySelectorAll('.lead-quiz-card').forEach(c => c.classList.remove('selected'));
                     card.classList.add('selected');
+                    const jaEscolhido = input.dataset.escolhido;
                     input.checked = true;
                     clearError(currentStep);
+                    // Pergunta de resposta unica: tocar ja leva para a proxima etapa
+                    if (!jaEscolhido) {
+                        input.dataset.escolhido = '1';
+                        setTimeout(() => {
+                            delete input.dataset.escolhido;
+                            const etapa = card.closest('.lead-step');
+                            if (!etapa.hidden) etapa.querySelector('.lead-btn-next')?.click();
+                        }, 260);
+                    }
                 } else if (input.type === 'checkbox') {
                     setTimeout(() => {
                         card.classList.toggle('selected', input.checked);
