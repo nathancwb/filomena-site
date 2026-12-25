@@ -3,6 +3,92 @@ import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '../components/Analytics.astro';
 import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
+import Servico from '../components/Servico.astro';
+
+const conteudo = {
+  "titulo": "Branding e identidade visual em São Carlos",
+  "texto": "Para sua empresa ser lembrada e escolhida pelo que vale, e não só pelo preço. Da estratégia ao uniforme da equipe.",
+  "cta": "Pedir diagnóstico gratuito",
+  "problema": {
+    "titulo": "Sua empresa é boa, mas parece igual às outras?",
+    "itens": [
+      {
+        "t": "O cliente só pergunta o preço",
+        "d": "Quando ninguém entende a diferença entre você e o concorrente, o mais barato leva."
+      },
+      {
+        "t": "Cada lugar mostra uma marca",
+        "d": "A fachada tem uma cor, o Instagram tem outra e o orçamento sai com o logotipo antigo."
+      },
+      {
+        "t": "A empresa cresceu e a marca ficou",
+        "d": "O logotipo do começo já não combina com o tamanho e com os clientes que você tem hoje."
+      }
+    ]
+  },
+  "processo": {
+    "titulo": "Da pesquisa à fachada",
+    "itens": [
+      {
+        "t": "Pesquisar",
+        "d": "Conversamos com quem faz a empresa, olhamos os concorrentes e entendemos quem compra de você."
+      },
+      {
+        "t": "Posicionar",
+        "d": "Definimos o que torna sua empresa diferente e o jeito como a marca fala."
+      },
+      {
+        "t": "Desenhar",
+        "d": "Criamos logotipo, cores, letras e os elementos gráficos que só a sua marca usa."
+      },
+      {
+        "t": "Aplicar",
+        "d": "Entregamos o manual da marca e levamos tudo para papelaria, fachada, uniforme, redes sociais e embalagem."
+      }
+    ]
+  },
+  "faqTitulo": "Dúvidas sobre branding",
+  "faq": [
+    {
+      "q": "O que está incluído em um projeto de branding?",
+      "a": "Diagnóstico do mercado e da concorrência, posicionamento, logotipo, cores, tipografia, manual da marca e aplicações em materiais impressos e digitais."
+    },
+    {
+      "q": "Qual a diferença entre logotipo e branding?",
+      "a": "O logotipo é o símbolo que representa a empresa. O branding cuida de como as pessoas percebem a marca: o que ela diz, como se apresenta e por que é diferente. O logotipo faz parte do branding."
+    },
+    {
+      "q": "Quanto tempo leva para criar uma identidade visual?",
+      "a": "Um projeto completo leva em média de 4 a 8 semanas, da pesquisa à entrega dos arquivos finais."
+    },
+    {
+      "q": "Vou perder clientes se mudar a marca?",
+      "a": "A mudança precisa ser planejada. Quando o logotipo atual já é conhecido, dá para modernizar e manter os traços que as pessoas reconhecem, e trocar os materiais por etapas."
+    },
+    {
+      "q": "Faço branding ou tráfego pago primeiro?",
+      "a": "Se os clientes não entendem por que escolher você, comece pela marca. O anúncio leva mais gente até a empresa, mas não explica o valor dela sozinho."
+    }
+  ],
+  "fim": {
+    "titulo": "Sua marca mostra o que sua empresa vale?",
+    "texto": "Conte sobre o seu negócio em 4 passos rápidos. Nossa equipe analisa e responde com um caminho."
+  }
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Branding e Identidade Visual',
+      serviceType: 'Posicionamento, identidade visual e manual de marca',
+      provider: { '@type': 'AdvertisingAgency', name: 'Filomena Propaganda', url: 'https://www.filomenapropaganda.com.br' },
+      areaServed: ['São Carlos', 'Araraquara', 'Ribeirão Preto', 'Brasil'],
+      description: 'Agência de branding em São Carlos: posicionamento, logotipo, identidade visual e manual de marca. Veja trabalhos, prazos e quanto custa.',
+    },
+    { '@type': 'FAQPage', mainEntity: conteudo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -13,8 +99,8 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agência de Branding e Identidade Visual em SP | Filomena</title>
-    <meta name="description" content="Especialistas em Branding, Naming, Identidade Visual e Posicionamento de Marca em São Carlos e São Paulo. Conheça nossos cases e construa uma marca de alto valor.">
+    <title>Agência de Branding em São Carlos | Filomena</title>
+    <meta name="description" content="Agência de branding em São Carlos: posicionamento, logotipo, identidade visual e manual de marca. Veja trabalhos, prazos e quanto custa.">
 
     <link rel="canonical" href="https://www.filomenapropaganda.com.br/branding/" />
     <link rel="alternate" hreflang="pt-BR" href="https://www.filomenapropaganda.com.br/branding/" />
@@ -23,62 +109,15 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Agência de Branding e Identidade Visual em SP | Filomena" />
-    <meta property="og:description" content="Posicionamento estratégico, design de marca e manuais de identidade visual que transformam empresas em referências no mercado." />
+    <meta property="og:title" content="Agência de Branding em São Carlos | Filomena" />
+    <meta property="og:description" content="Agência de branding em São Carlos: posicionamento, logotipo, identidade visual e manual de marca. Veja trabalhos, prazos e quanto custa." />
     <meta property="og:url" content="https://www.filomenapropaganda.com.br/branding/" />
     <meta property="og:site_name" content="Filomena Propaganda" />
     <meta property="og:image" content="https://www.filomenapropaganda.com.br/assets/images/og-preview.png" />
     <meta property="og:locale" content="pt_BR" />
 
     <!-- Schema.org Service & FAQPage -->
-    <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "name": "Branding e Identidade Visual",
-          "serviceType": "Branding & Brand Identity Services",
-          "provider": {
-            "@type": "AdvertisingAgency",
-            "name": "Filomena Propaganda",
-            "url": "https://www.filomenapropaganda.com.br"
-          },
-          "areaServed": "BR",
-          "description": "Consultoria e desenvolvimento completo de branding: diagnóstico de marca, posicionamento, naming, identidade visual e manual de marca para empresas em expansão."
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "O que está incluso em um projeto de branding da Filomena?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "O projeto inclui diagnóstico de mercado e concorrência, definição de posicionamento e proposta de valor, criação de logotipo e sistema de identidade visual, tipografia institucional, paleta cromática, manual de marca (brandbook) e aplicações práticas em pontos de contato físicos e digitais."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Qual a diferença entre logotipo e branding?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "O logotipo é apenas o símbolo gráfico que representa o negócio. O branding é a gestão estratégica da percepção da marca: como ela fala, como se posiciona, quais valores transmite e como se diferencia para sustentar preços mais altos e fidelizar clientes."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quanto tempo leva para desenvolver uma nova identidade visual?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Em média, um projeto completo de branding e identidade visual leva de 4 a 8 semanas, passando pelas etapas de imersão/briefing, pesquisa estratégica, criação conceitual, validação e entrega dos arquivos finais em alta resolução."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
     <link rel="stylesheet" href="/styles.css">
 </head>
@@ -112,92 +151,39 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
         </div>
     </header>
 
-    <main>
-        <!-- Hero -->
-        <section class="page-hero">
+    <Servico {...conteudo}>
+        <Fragment slot="arte">
+            <img class="tp-hero__foto tp-hero__foto--moldura" src="/assets/images/mockup-masotti.webp" alt="Outdoor criado para a Móveis Masotti" width="1400" height="933" />
+            <img class="tp-hero__menor" src="/assets/images/portfolio/lupetec-caderno.webp" alt="Cadernos com a identidade da Lupetec" width="1400" height="933" />
+        </Fragment>
+        <section class="tp-galeria" id="trabalhos">
             <div class="container">
-                <span class="section__tag fade-in">Estratégia &amp; Design</span>
-                <h1 class="page-hero__title fade-in">Branding &amp; Identidade Visual</h1>
-                <p class="page-hero__description fade-in">
-                    Marcas fortes não competem por preço. Elas constroem valor, autoridade e conexão emocional em cada ponto de contato.
-                </p>
-                <div style="margin-top: var(--space-xl); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="/contato/" class="btn btn--primary">Solicitar Diagnóstico de Marca</a>
-                    <a href="/portfolio/" class="btn btn--outline">Ver Cases de Branding</a>
+                <h2>A marca em uso</h2>
+                <p class="tp-intro">Marca boa funciona no papel, na roupa e na rua. Estes são trabalhos nossos para empresas da região.</p>
+                <div class="tp-galeria__grade">
+                    <figure class="larga"><img src="/assets/images/service-branding.webp" alt="Marca antiga e marca nova da Casa Ferro Acabamentos" width="1920" height="1080" loading="lazy" /><figcaption><b>Casa Ferro.</b> A marca antiga e a nova.</figcaption></figure>
+                    <figure><img src="/assets/images/portfolio/siltomac-roupa.webp" alt="Uniforme da Siltomac" width="1089" height="1400" loading="lazy" /><figcaption><b>Siltomac.</b> Uniforme da equipe.</figcaption></figure>
+                    <figure><img src="/assets/images/portfolio/neonova-pasta.webp" alt="Pasta institucional da Neonova" width="1400" height="933" loading="lazy" /><figcaption><b>Neonova.</b> Papelaria institucional.</figcaption></figure>
+                    <figure class="larga"><img src="/assets/images/portfolio/tudonatal-folder.webp" alt="Folder da Tudo Natal" width="1400" height="933" loading="lazy" /><figcaption><b>Tudo Natal.</b> Folder.</figcaption></figure>
                 </div>
             </div>
         </section>
-
-        <!-- Detalhes do Serviço -->
-        <section class="section">
-            <div class="container">
-                <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">O que entregamos</span>
-                    <h2 class="section__title fade-in">Etapas do nosso processo de Branding</h2>
-                    <p class="section__description fade-in">Da pesquisa de mercado até a aplicação completa no mundo real.</p>
+        <Fragment slot="depois">
+        <section class="tp-preco">
+            <div class="container tp-duas">
+                <div>
+                    <h2>Prazo e investimento</h2>
+                    <p>O valor muda com o tamanho do projeto: só a identidade visual custa menos do que estratégia, manual e todas as aplicações.</p>
+                    <p>Veja também <a href="/blog/2026-12-24-quanto-custa-uma-agencia-de-marketing/">quanto custa uma agência de marketing</a>.</p>
                 </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.75rem;">01</div>
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Diagnóstico e Imersão</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Entrevistas com stakeholders, benchmarking de concorrentes e mapeamento do público-alvo para encontrar o território único da sua marca.</p>
-                    </div>
-
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.75rem;">02</div>
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Posicionamento &amp; Tom de Voz</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Definição da proposta de valor, manifesto de marca, pilares de personalidade e diretrizes de comunicação textual.</p>
-                    </div>
-
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.75rem;">03</div>
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Identidade Visual</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Criação do logotipo, paleta cromática com contrastes acessíveis, tipografia corporativa e elementos gráficos proprietários.</p>
-                    </div>
-
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.75rem;">04</div>
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Brandbook &amp; Aplicações</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Manual de uso da marca completo e aplicações práticas em papelaria, fachadas, uniformes, redes sociais e embalagens.</p>
-                    </div>
+                <div class="tp-folha">
+                    <div><span>Prazo médio</span><b>4 a 8 semanas</b><small>da pesquisa à entrega dos arquivos finais.</small></div>
+                    <div><span>Referência de mercado</span><b>R$ 10 mil a R$ 60 mil</b><small>por projeto de branding no estado de São Paulo. A sua proposta sai depois do diagnóstico.</small></div>
                 </div>
             </div>
         </section>
-
-        <!-- FAQ Branding -->
-        <section class="section section--alt">
-            <div class="container">
-                <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">Dúvidas Frequentes</span>
-                    <h2 class="section__title fade-in">Perguntas sobre Branding</h2>
-                </div>
-                <div class="faq-grid fade-in">
-                    <details class="faq-item">
-                        <summary class="faq-item__question">O que está incluso em um projeto de branding da Filomena?</summary>
-                        <p class="faq-item__answer">O projeto inclui diagnóstico de mercado e concorrência, definição de posicionamento e proposta de valor, criação de logotipo e sistema de identidade visual, tipografia institucional, paleta cromática, manual de marca (brandbook) e aplicações práticas em pontos de contato físicos e digitais.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary class="faq-item__question">Qual a diferença entre logotipo e branding?</summary>
-                        <p class="faq-item__answer">O logotipo é apenas o símbolo gráfico que representa o negócio. O branding é a gestão estratégica da percepção da marca: como ela fala, como se posiciona, quais valores transmite e como se diferencia para sustentar preços mais altos e fidelizar clientes.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary class="faq-item__question">Quanto tempo leva para desenvolver uma nova identidade visual?</summary>
-                        <p class="faq-item__answer">Em média, um projeto completo de branding e identidade visual leva de 4 a 8 semanas, passando pelas etapas de imersão/briefing, pesquisa estratégica, criação conceitual, validação e entrega dos arquivos finais em alta resolução.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section class="section cases" style="text-align: center;">
-            <div class="container">
-                <h2 class="section__title fade-in" style="color: var(--white);">Pronto para posicionar sua marca no topo?</h2>
-                <p class="section__description fade-in" style="color: var(--gray-400); margin-bottom: var(--space-2xl);">Fale com a equipe de branding da Filomena e comece a transformação da sua empresa.</p>
-                <a href="/contato/" class="btn btn--primary fade-in">Iniciar Projeto de Branding</a>
-            </div>
-        </section>
-    </main>
+        </Fragment>
+    </Servico>
 
     <Footer />
     <script src="/script.js" is:inline></script>

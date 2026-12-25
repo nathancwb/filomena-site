@@ -3,6 +3,92 @@ import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '../components/Analytics.astro';
 import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
+import Servico from '../components/Servico.astro';
+
+const conteudo = {
+  "titulo": "Gestão de redes sociais em São Carlos",
+  "texto": "Planejamos, escrevemos e criamos as publicações da sua marca, com um motivo para cada post. Você aprova antes de ir ao ar.",
+  "cta": "Pedir diagnóstico gratuito",
+  "problema": {
+    "titulo": "Postar todo dia não é estratégia",
+    "itens": [
+      {
+        "t": "Falta tempo e falta ideia",
+        "d": "A semana aperta, a publicação sai na pressa e o perfil fica parado por dias."
+      },
+      {
+        "t": "O perfil não parece a sua empresa",
+        "d": "Cada arte tem um estilo e quem visita não entende o que você vende."
+      },
+      {
+        "t": "Tem curtida, mas não tem conversa",
+        "d": "As pessoas veem, gostam e vão embora, porque ninguém disse qual é o próximo passo."
+      }
+    ]
+  },
+  "processo": {
+    "titulo": "Como fica a rotina",
+    "itens": [
+      {
+        "t": "Planejar",
+        "d": "Montamos um calendário mensal com lançamentos, datas importantes e o que você precisa vender."
+      },
+      {
+        "t": "Criar",
+        "d": "Fazemos as artes, as legendas e os roteiros de vídeo dentro da identidade da sua marca."
+      },
+      {
+        "t": "Aprovar",
+        "d": "Você vê tudo antes em uma plataforma compartilhada e pede os ajustes por lá."
+      },
+      {
+        "t": "Aprender",
+        "d": "Olhamos o que gerou conversa e usamos isso para planejar o mês seguinte."
+      }
+    ]
+  },
+  "faqTitulo": "Dúvidas sobre redes sociais",
+  "faq": [
+    {
+      "q": "Como vocês planejam as publicações?",
+      "a": "Montamos um calendário mensal com os lançamentos, as datas importantes e os objetivos de venda da empresa. Todas as peças e legendas passam pela sua aprovação antes de ir ao ar."
+    },
+    {
+      "q": "Vocês fazem roteiro de vídeo para Reels e TikTok?",
+      "a": "Sim. Criamos o roteiro, orientamos a gravação e editamos vídeos curtos para Reels, TikTok e Shorts."
+    },
+    {
+      "q": "Rede social dá resultado sem anúncio?",
+      "a": "Dá, mas o alcance é menor e o resultado demora mais. A publicação mostra quem você é para quem já segue ou visita o perfil. O anúncio leva a mensagem para quem ainda não conhece a marca. Os dois juntos funcionam melhor."
+    },
+    {
+      "q": "Em quais redes minha empresa precisa estar?",
+      "a": "Nas que o seu cliente usa. Para o varejo e serviços, costuma ser o Instagram. Para quem vende para empresas, o LinkedIn ganha importância. É melhor cuidar bem de uma do que abandonar quatro."
+    },
+    {
+      "q": "Vocês trabalham com influenciadores?",
+      "a": "Sim, é um serviço separado. Na página de Marketing de Influência explicamos como funciona a escolha e a contratação de criadores."
+    }
+  ],
+  "fim": {
+    "titulo": "Seu perfil está vendendo sua empresa?",
+    "texto": "Conte sobre o seu negócio em 4 passos rápidos. Nossa equipe analisa e responde com um caminho."
+  }
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Gestão de Redes Sociais',
+      serviceType: 'Planejamento de conteúdo, artes, legendas e roteiros de vídeo',
+      provider: { '@type': 'AdvertisingAgency', name: 'Filomena Propaganda', url: 'https://www.filomenapropaganda.com.br' },
+      areaServed: ['São Carlos', 'Araraquara', 'Ribeirão Preto', 'Brasil'],
+      description: 'Gestão de redes sociais em São Carlos: calendário mensal, artes, legendas e roteiros de vídeo para Instagram, Facebook e LinkedIn. Peça uma proposta.',
+    },
+    { '@type': 'FAQPage', mainEntity: conteudo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -13,8 +99,8 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão Estratégica de Redes Sociais em SP | Filomena</title>
-    <meta name="description" content="Gestão de Redes Sociais profissional para marcas: planejamento de conteúdo, direção de arte, roteiros de vídeos e posicionamento de autoridade no Instagram e LinkedIn.">
+    <title>Gestão de Redes Sociais em São Carlos | Filomena</title>
+    <meta name="description" content="Gestão de redes sociais em São Carlos: calendário mensal, artes, legendas e roteiros de vídeo para Instagram, Facebook e LinkedIn. Peça uma proposta.">
 
     <link rel="canonical" href="https://www.filomenapropaganda.com.br/redes-sociais/" />
     <link rel="alternate" hreflang="pt-BR" href="https://www.filomenapropaganda.com.br/redes-sociais/" />
@@ -22,53 +108,14 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
     <link rel="alternate" type="text/markdown" href="/redes-sociais.md" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gestão Estratégica de Redes Sociais em SP | Filomena" />
-    <meta property="og:description" content="Conteúdo que constrói presença, autoridade e conexão com a audiência. Muito além de postar: estratégia de posicionamento." />
+    <meta property="og:title" content="Gestão de Redes Sociais em São Carlos | Filomena" />
+    <meta property="og:description" content="Gestão de redes sociais em São Carlos: calendário mensal, artes, legendas e roteiros de vídeo para Instagram, Facebook e LinkedIn. Peça uma proposta." />
     <meta property="og:url" content="https://www.filomenapropaganda.com.br/redes-sociais/" />
     <meta property="og:site_name" content="Filomena Propaganda" />
     <meta property="og:image" content="https://www.filomenapropaganda.com.br/assets/images/og-preview.png" />
     <meta property="og:locale" content="pt_BR" />
 
-    <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "name": "Gestão Estratégica de Redes Sociais",
-          "serviceType": "Social Media Management & Content Strategy",
-          "provider": {
-            "@type": "AdvertisingAgency",
-            "name": "Filomena Propaganda",
-            "url": "https://www.filomenapropaganda.com.br"
-          },
-          "areaServed": "BR",
-          "description": "Planejamento editorial, direção de arte, redação publicitária e gestão de conteúdo para marcas no Instagram, LinkedIn, TikTok e Facebook."
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Como a Filomena planeja as postagens das redes sociais?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Desenvolvemos um calendário editorial mensal estratégico alinhado aos lançamentos, datas sazonais e objetivos de vendas da empresa. Todas as peças e legendas passam por aprovação prévia em plataforma compartilhada."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "A agência também produz roteiros de vídeo para Reels e TikTok?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sim! Criamos roteiros com ganchos atrativos (hooks), direcionamento visual e edição dinâmica para formatos de vídeo curto (Reels, TikTok e Shorts), essenciais para o algoritmo atual."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
     <link rel="stylesheet" href="/styles.css">
 </head>
@@ -102,193 +149,32 @@ import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
         </div>
     </header>
 
-    <main>
-        <section class="page-hero">
+    <Servico {...conteudo}>
+        <Fragment slot="arte">
+            <img class="tp-hero__foto tp-hero__foto--moldura" src="/assets/images/service-conteudo.webp" alt="Publicações criadas para redes sociais" width="1400" height="788" />
+            <img class="tp-hero__menor" src="/assets/images/anuncio-siltomac.webp" alt="Publicação da Siltomac no Instagram" width="672" height="910" />
+        </Fragment>
+        <section class="tp-canais" id="trabalhos">
             <div class="container">
-                <span class="section__tag fade-in">Presença &amp; Conexão</span>
-                <h1 class="page-hero__title fade-in">Redes Sociais com Estratégia</h1>
-                <p class="page-hero__description fade-in">
-                    Não é apenas postar: é construir autoridade, engajamento autêntico e relacionamento que se converte em negócios.
-                </p>
-                <div style="margin-top: var(--space-xl); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="/contato/" class="btn btn--primary">Elevar Minhas Redes Sociais</a>
-                    <a href="/portfolio/" class="btn btn--outline">Ver Feed de Cases</a>
+                <h2>O que fazemos</h2>
+                <div class="tp-canal">
+                    <div class="tp-canal__texto">
+                        <h3>Conteúdo com a cara da sua marca</h3>
+                        <p>Artes, legendas e uma linha de assuntos que fala do que o seu cliente quer saber. Nada de post genérico que serviria para qualquer empresa.</p>
+                    </div>
+                    <div class="tp-social"><img src="/assets/images/mockup-grampola.webp" alt="Publicações da Grampola Peças Automotivas" width="500" height="400" loading="lazy" /></div>
                 </div>
+                <div class="tp-canal tp-canal--inverso">
+                    <div class="tp-canal__texto">
+                        <h3>Um perfil que convence quem visita</h3>
+                        <p>Bio, destaques e publicações fixadas para a pessoa entender rápido o que você vende, por que confiar e como falar com você.</p>
+                    </div>
+                    <div class="tp-social tp-social--branco"><img src="/assets/images/service-consultoria.webp" alt="Perfis da BNI e da Siltomac no Instagram" width="1400" height="788" loading="lazy" /></div>
+                </div>
+                <p class="tp-linkedin"><strong>Quer alcançar mais gente?</strong> Some o conteúdo ao <a href="/trafego-pago/">tráfego pago</a> ou ao <a href="/marketing-de-influencia/">marketing de influência</a>.</p>
             </div>
         </section>
-
-        <!-- Serviços Sociais -->
-        <section class="section">
-            <div class="container">
-                <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">O que fazemos</span>
-                    <h2 class="section__title fade-in">Nossa atuação em Social Media</h2>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl);">
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Planejamento Editorial</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Linhas editoriais consistentes com os pilares da sua marca, evitando publicações genéricas e repetitivas.</p>
-                    </div>
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Direção de Arte &amp; Design</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Peças gráficas exclusivas com estética premium e alinhadas ao manual de identidade visual corporativo.</p>
-                    </div>
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Vídeos &amp; Reels Dinâmicos</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Criação de roteiros, edição com legendas atrativas e trilhas sonoras adequadas para alcançar novos públicos.</p>
-                    </div>
-                    <div class="fade-in" style="background: var(--bg-alt); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
-                        <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Copywriting Persuasivo</h3>
-                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Textos e legendas envolventes com chamadas para ação (CTAs) que geram conversas no direct e WhatsApp.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Como Trabalhamos (Sticky Stacking Scroll) -->
-        <section class="section sticky-stack-section" id="como-trabalhamos">
-            <div class="container">
-                <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">Como Trabalhamos</span>
-                    <h2 class="section__title fade-in" style="max-width: 850px; margin: 0 auto; line-height: 1.15;">
-                        Um serviço ponta a ponta,<br>não uma lista de indicações
-                    </h2>
-                    <p class="section__description fade-in" style="max-width: 680px; margin: 1.25rem auto 0; color: var(--text-muted);">
-                        Da imersão estratégica e curadoria de criadores até a veiculação e mensuração de vendas: cuidamos de todas as etapas para que sua marca tenha relevância e tração real.
-                    </p>
-                </div>
-
-                <div class="sticky-stack-wrapper">
-                    <div class="sticky-stack">
-                        <!-- Card 01 -->
-                        <div class="sticky-card" style="--card-index: 1;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">01</span>
-                                    <div class="sticky-card__badge">Etapa 01</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Diagnóstico &amp; Estratégia</h3>
-                                    <p class="sticky-card__text">
-                                        Entendimento do público, objetivo da campanha (vendas, awareness ou lançamento) e definição clara de KPIs de performance.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 02 -->
-                        <div class="sticky-card" style="--card-index: 2;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">02</span>
-                                    <div class="sticky-card__badge">Etapa 02</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Curadoria de Criadores</h3>
-                                    <p class="sticky-card__text">
-                                        Seleção por afinidade real com a marca, com negociação e contrato incluídos: condições claras de entrega, prazo e uso de imagem.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 03 -->
-                        <div class="sticky-card" style="--card-index: 3;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">03</span>
-                                    <div class="sticky-card__badge">Etapa 03</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Gestão de Campanha</h3>
-                                    <p class="sticky-card__text">
-                                        Acompanhamento de produção, aprovação de conteúdo e cronograma de publicação, sem você precisar administrar dezenas de conversas.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 04 -->
-                        <div class="sticky-card" style="--card-index: 4;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">04</span>
-                                    <div class="sticky-card__badge">Etapa 04</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Direção Criativa &amp; Roteiros</h3>
-                                    <p class="sticky-card__text">
-                                        Elaboração de briefings e roteiros com ganchos de alta retenção (hooks), garantindo liberdade criativa e autenticidade sem perder o foco na conversão.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 05 -->
-                        <div class="sticky-card" style="--card-index: 5;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">05</span>
-                                    <div class="sticky-card__badge">Etapa 05</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Amplificação com Tráfego Pago</h3>
-                                    <p class="sticky-card__text">
-                                        Impulsionamento estratégico dos melhores criativos através de Parcerias Pagas e Dark Posts no Meta Ads e TikTok Ads, escalando o retorno além do orgânico.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 06 -->
-                        <div class="sticky-card" style="--card-index: 6;">
-                            <div class="sticky-card__inner">
-                                <div class="sticky-card__header">
-                                    <span class="sticky-card__number">06</span>
-                                    <div class="sticky-card__badge">Etapa 06</div>
-                                </div>
-                                <div class="sticky-card__body">
-                                    <h3 class="sticky-card__title">Mensuração &amp; Relatório de ROI</h3>
-                                    <p class="sticky-card__text">
-                                        Consolidação analítica de alcance, cliques, conversões e faturamento gerado, com relatórios objetivos e recomendações para o próximo ciclo de crescimento.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="section section--alt">
-            <div class="container">
-                <div class="section__header section__header--center">
-                    <span class="section__tag fade-in">Dúvidas</span>
-                    <h2 class="section__title fade-in">Perguntas sobre Redes Sociais</h2>
-                </div>
-                <div class="faq-grid fade-in">
-                    <details class="faq-item">
-                        <summary class="faq-item__question">Como a Filomena planeja as postagens das redes sociais?</summary>
-                        <p class="faq-item__answer">Desenvolvemos um calendário editorial mensal estratégico alinhado aos lançamentos, datas sazonais e objetivos de vendas da empresa. Todas as peças e legendas passam por aprovação prévia em plataforma compartilhada.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary class="faq-item__question">A agência também produz roteiros de vídeo para Reels e TikTok?</summary>
-                        <p class="faq-item__answer">Sim! Criamos roteiros com ganchos atrativos (hooks), direcionamento visual e edição dinâmica para formatos de vídeo curto (Reels, TikTok e Shorts), essenciais para o algoritmo atual.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="section cases" style="text-align: center;">
-            <div class="container">
-                <h2 class="section__title fade-in" style="color: var(--white);">Quer profissionalizar a presença digital da sua marca?</h2>
-                <p class="section__description fade-in" style="color: var(--gray-400); margin-bottom: var(--space-2xl);">Fale com a equipe de social media da Filomena.</p>
-                <a href="/contato/" class="btn btn--primary fade-in">Solicitar Proposta</a>
-            </div>
-        </section>
-    </main>
+    </Servico>
 
     <Footer />
     <script src="/script.js" is:inline></script>
