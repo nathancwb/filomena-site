@@ -53,6 +53,15 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       if (localStorage.getItem('filomena_equipe')) gtag('set', { traffic_type: 'internal' });
     } catch (e) {}
 
+    // A RD Station configura o GA4 de novo e contava cada pagina mais uma vez: a configuracao ja foi feita pelo GTM.
+    window.addEventListener('load', function () {
+      var push = dataLayer.push;
+      dataLayer.push = function (item) {
+        if (item && item[0] === 'config' && item[1] === gaId) return;
+        return push.apply(dataLayer, arguments);
+      };
+    });
+
     // O mesmo evento vai para o GA4 e aciona as tags de mesmo nome no GTM (conversoes do Google Ads).
     // Nao repetir com dataLayer.push({ event }): a conversao contaria em dobro.
     // Nunca enviar nome, e-mail, telefone ou empresa: o Google proibe dados pessoais no Analytics.
