@@ -3,7 +3,7 @@ title: Quanto custa uma agência de marketing em 2027?
 author: Filomena Propaganda
 date: 2026-12-24T09:00
 category: Marketing
-thumbnail: /assets/images/fachada-filomena.webp
+thumbnail: /assets/images/capa-quanto-custa.webp
 description: Veja quanto custa contratar uma agência de marketing, o que muda o preço, quanto separar para anúncios e o que perguntar antes de fechar.
 ---
 
@@ -38,9 +38,7 @@ Para pequenas e médias empresas da região de São Carlos, recomendamos começa
 
 Veja como fica a conta em um exemplo:
 
-- Agência: R$ 4.000
-- Anúncios: R$ 2.000
-- **Total no mês: R$ 6.000**
+<div class="conta"><p><span>Agência</span><b>R$ 4.000</b></p><p><span>Anúncios</span><b>R$ 2.000</b></p><p><span>Total no mês</span><b>R$ 6.000</b></p></div>
 
 Antes de decidir, divida esse total pelo lucro que cada cliente novo deixa. Se um cliente deixa R$ 1.500 de lucro, você precisa de quatro clientes novos por mês para empatar. Se esse número parece possível para o seu negócio, vale conversar.
 
