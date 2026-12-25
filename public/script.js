@@ -287,7 +287,7 @@ function initForm() {
                     try {
                         const formId = form.getAttribute('id') || form.getAttribute('name') || 'formulario_home';
                         
-                        window.filomenaEvento && window.filomenaEvento('generate_lead', { form_name: formId }, true);
+                        window.filomenaEvento && window.filomenaEvento('generate_lead', { form_name: formId });
 
                         if (window.fbq) {
                             window.fbq('track', 'Lead', {

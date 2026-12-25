@@ -53,12 +53,11 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       if (localStorage.getItem('filomena_equipe')) gtag('set', { traffic_type: 'internal' });
     } catch (e) {}
 
-    // nome: evento no GA4 | dados: parametros | conversao: tambem aciona as tags de mesmo nome no GTM (Google Ads)
+    // O mesmo evento vai para o GA4 e aciona as tags de mesmo nome no GTM (conversoes do Google Ads).
+    // Nao repetir com dataLayer.push({ event }): a conversao contaria em dobro.
     // Nunca enviar nome, e-mail, telefone ou empresa: o Google proibe dados pessoais no Analytics.
-    window.filomenaEvento = function (nome, dados, conversao) {
-      dados = dados || {};
+    window.filomenaEvento = function (nome, dados) {
       gtag('event', nome, Object.assign({ send_to: gaId }, dados));
-      if (conversao) dataLayer.push({ event: nome, form_name: dados.form_name, page: location.pathname });
     };
   })();
 </script>
@@ -127,7 +126,7 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
       var dados = { cta_text: limpa(el.textContent || el.getAttribute('aria-label')), cta_location: local(el) };
 
       if (/whatsapp\.com|wa\.me/.test(href) || el.classList.contains('whatsapp-btn')) {
-        window.filomenaEvento('click_whatsapp', dados, true);
+        window.filomenaEvento('click_whatsapp', dados);
         if (window.fbq) window.fbq('track', 'Contact', { content_name: 'WhatsApp', page: location.pathname, value: 1, currency: 'BRL' });
       } else if (href.indexOf('tel:') === 0) {
         window.filomenaEvento('click_phone', { cta_location: dados.cta_location });

@@ -1369,7 +1369,7 @@
             }
 
             // Eventos de conversão, só depois do envio confirmado
-            window.filomenaEvento?.('generate_lead', { form_name: 'diagnostico_filomena', service: servico, company_size: porte }, true);
+            window.filomenaEvento?.('generate_lead', { form_name: 'diagnostico_filomena', service: servico, company_size: porte });
             window.fbq?.('track', 'Lead', { content_name: 'diagnostico_filomena', value: 1, currency: 'BRL' });
             if (submitBtn) {
                 submitBtn.disabled = false;

@@ -216,9 +216,10 @@
     body .blog-card__avatar.blog-card__avatar { display: none; }
     body .blog-card__body.blog-card__body { padding: 1.125rem; }
     body .blog-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-    body .post-hero-image.post-hero-image img { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    body .post-hero-image.post-hero-image img { width: 100%; height: auto !important; min-height: 0; max-height: none; aspect-ratio: 16 / 9; }
     body .post-title.post-title { font-size: 2.125rem; line-height: 1.08; text-align: left; }
-    body .post-header.post-header { text-align: left; }
+    body .post-header.post-header { text-align: left; padding-inline: 1.25rem; padding-bottom: 1.25rem; }
+    body .post-hero-image.post-hero-image { margin-bottom: 2rem; border-radius: 0; box-shadow: none; height: auto; max-height: none; min-height: 0; }
     body .post-meta.post-meta { justify-content: flex-start; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1rem; }
     body .post-meta__divider, body .post-meta > span:last-child, body .post-author__avatar, body .post-author__role { display: none !important; }
     body .recommended__header.recommended__header { flex-direction: column; align-items: flex-start; gap: .75rem; }
