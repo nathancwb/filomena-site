@@ -1,0 +1,72 @@
+---
+// Estrutura comum das paginas de servico. O miolo de cada pagina entra pelo slot.
+import '../styles/servico.css';
+interface Item { t: string; d: string }
+interface Props {
+  titulo: string; texto: string; cta: string;
+  problema: { titulo: string; itens: Item[] };
+  processo: { titulo: string; itens: Item[]; nota?: string };
+  faqTitulo: string; faq: { q: string; a: string }[];
+  fim: { titulo: string; texto: string };
+}
+const { titulo, texto, cta, problema, processo, faqTitulo, faq, fim } = Astro.props;
+---
+<main class="tp">
+    <section class="tp-hero">
+        <div class="container tp-hero__grid">
+            <div class="tp-hero__text">
+                <h1>{titulo}</h1>
+                <p>{texto}</p>
+                <div class="tp-acoes">
+                    <a href="#abrir-formulario" class="tp-btn js-open-modal">{cta}</a>
+                    <a href="#trabalhos" class="tp-link">Ver trabalhos</a>
+                </div>
+            </div>
+            <div class="tp-hero__art"><slot name="arte" /></div>
+        </div>
+    </section>
+
+    <section class="tp-problema">
+        <div class="container tp-duas">
+            <h2>{problema.titulo}</h2>
+            <dl>{problema.itens.map((i) => <div><dt>{i.t}</dt><dd>{i.d}</dd></div>)}</dl>
+        </div>
+    </section>
+
+    <slot />
+
+    <section class="tp-processo">
+        <div class="container">
+            <h2>{processo.titulo}</h2>
+            <ol>{processo.itens.map((i) => <li><h3>{i.t}</h3><p>{i.d}</p></li>)}</ol>
+            {processo.nota && <p class="tp-nota" set:html={processo.nota} />}
+        </div>
+    </section>
+
+    <slot name="depois" />
+
+    <section class="tp-faq">
+        <div class="container tp-duas">
+            <h2>{faqTitulo}</h2>
+            <div class="faq-grid">
+                {faq.map((f) => (
+                    <details class="faq-item">
+                        <summary class="faq-item__question">{f.q}</summary>
+                        <p class="faq-item__answer">{f.a}</p>
+                    </details>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="tp-fim">
+        <div class="container tp-fim__grid">
+            <div>
+                <h2>{fim.titulo}</h2>
+                <p>{fim.texto}</p>
+                <a href="#abrir-formulario" class="tp-btn js-open-modal">{cta}</a>
+            </div>
+            <img src="/assets/images/fachada-filomena.webp" alt="Fachada da Filomena em São Carlos" width="1024" height="768" loading="lazy" />
+        </div>
+    </section>
+</main>
