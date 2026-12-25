@@ -39,6 +39,30 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   })();
 </script>
 
+<!-- Medicao: todo evento do site passa por filomenaEvento(). O GA4 e carregado so pelo GTM (duas instalacoes contavam a pagina em dobro). -->
+<script is:inline define:vars={{ gaId }}>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+
+    // Equipe: abrir o site uma vez com ?equipe=1 marca este navegador como interno (?equipe=0 desfaz)
+    try {
+      var equipe = new URLSearchParams(location.search).get('equipe');
+      if (equipe === '1') localStorage.setItem('filomena_equipe', '1');
+      if (equipe === '0') localStorage.removeItem('filomena_equipe');
+      if (localStorage.getItem('filomena_equipe')) gtag('set', { traffic_type: 'internal' });
+    } catch (e) {}
+
+    // nome: evento no GA4 | dados: parametros | conversao: tambem aciona as tags de mesmo nome no GTM (Google Ads)
+    // Nunca enviar nome, e-mail, telefone ou empresa: o Google proibe dados pessoais no Analytics.
+    window.filomenaEvento = function (nome, dados, conversao) {
+      dados = dados || {};
+      gtag('event', nome, Object.assign({ send_to: gaId }, dados));
+      if (conversao) dataLayer.push({ event: nome, form_name: dados.form_name, page: location.pathname });
+    };
+  })();
+</script>
+
 {gtmId && (
   <!-- Google Tag Manager -->
   <script is:inline define:vars={{ gtmId }}>
@@ -49,17 +73,6 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
     })(window,document,'script','dataLayer',gtmId);
   </script>
   <!-- End Google Tag Manager -->
-)}
-
-{gaId && (
-  <!-- Google Analytics (gtag.js) -->
-  <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-  <script is:inline define:vars={{ gaId }}>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', gaId);
-  </script>
 )}
 
 {pixelId && (
@@ -79,74 +92,72 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   <!-- End Meta Pixel Code -->
 )}
 
-<!-- Suporte a transições de páginas do Astro (ClientRouter) -->
-{(gaId || pixelId || gtmId) && (
-  <script is:inline define:vars={{ gaId, pixelId, gtmId }}>
-    let isFirstLoad = true;
-    document.addEventListener('astro:page-load', () => {
-      if (isFirstLoad) {
-        isFirstLoad = false;
-        return;
-      }
-      
-      // Envia visualização de página para o Google Analytics
-      if (gaId && window.gtag) {
-        window.gtag('config', gaId, {
-          page_path: window.location.pathname,
-          page_title: document.title,
-        });
-      }
-
-      // Envia visualização de página para o Meta Pixel
-      if (pixelId && window.fbq) {
-        window.fbq('track', 'PageView');
-      }
-
-      // Envia evento de visualização para o GTM
-      if (gtmId && window.dataLayer) {
-        window.dataLayer.push({
-          event: 'pageview',
-          page: window.location.pathname,
-          title: document.title,
-        });
-      }
-    });
+<!-- Navegacao interna (ClientRouter): o GA4 ja conta sozinho pelo historico; aqui so o Pixel -->
+{pixelId && (
+  <script is:inline>
+    (function () {
+      var primeira = true;
+      document.addEventListener('astro:page-load', function () {
+        if (primeira) { primeira = false; return; }
+        if (window.fbq) window.fbq('track', 'PageView');
+      });
+    })();
   </script>
 )}
 
-<!-- Rastreamento Global de Cliques no WhatsApp -->
+<!-- Cliques, rolagem, videos e pagina nao encontrada -->
 <script is:inline>
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href*="whatsapp.com"], a[href*="wa.me"], .whatsapp-btn');
-    if (!link) return;
+  (function () {
+    var limpa = function (t) { return (t || '').replace(/\s+/g, ' ').trim().slice(0, 80); };
+    var local = function (el) {
+      if (el.closest('.lead-modal, #leadWizardModal')) return 'Formulario de diagnostico';
+      if (el.closest('footer')) return 'Rodape';
+      if (el.closest('header, nav')) return 'Menu';
+      if (el.classList.contains('whatsapp-btn')) return 'Botao flutuante';
+      var secao = el.closest('section, article');
+      var titulo = secao && secao.querySelector('h1, h2, h3');
+      return limpa(titulo && titulo.textContent) || 'Outro';
+    };
 
-    const pagePath = window.location.pathname;
+    document.addEventListener('click', function (event) {
+      var el = event.target.closest && event.target.closest('a, button');
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      var dados = { cta_text: limpa(el.textContent || el.getAttribute('aria-label')), cta_location: local(el) };
 
-    // Dispara evento de clique no WhatsApp para o Google Analytics
-    if (window.gtag) {
-      window.gtag('event', 'click_whatsapp', {
-        event_category: 'Contato',
-        event_label: pagePath,
-        value: 1
-      });
-    }
+      if (/whatsapp\.com|wa\.me/.test(href) || el.classList.contains('whatsapp-btn')) {
+        window.filomenaEvento('click_whatsapp', dados, true);
+        if (window.fbq) window.fbq('track', 'Contact', { content_name: 'WhatsApp', page: location.pathname, value: 1, currency: 'BRL' });
+      } else if (href.indexOf('tel:') === 0) {
+        window.filomenaEvento('click_phone', { cta_location: dados.cta_location });
+      } else if (href.indexOf('mailto:') === 0) {
+        window.filomenaEvento('click_email', { cta_location: dados.cta_location });
+      } else if (el.type !== 'submit' && el.matches('.btn, [class*="btn--"], .js-open-modal, .js-open-diagnostico, a[href^="#abrir-"], a[href="#diagnostico"]')) {
+        window.filomenaEvento('cta_click', dados);
+      }
+    }, true);
 
-    // Dispara evento de contato no Meta Pixel
-    if (window.fbq) {
-      window.fbq('track', 'Contact', {
-        content_name: 'WhatsApp',
-        page: pagePath,
-        value: 1,
-        currency: 'BRL'
-      });
-    }
+    // Rolagem: 25, 50 e 75% (o GA4 so registra 90%)
+    var marcas = [];
+    document.addEventListener('scroll', function () {
+      var altura = document.documentElement.scrollHeight - innerHeight;
+      if (altura < 200) return;
+      var pct = scrollY / altura * 100;
+      while (marcas.length && pct >= marcas[0]) window.filomenaEvento('scroll_depth', { percent: marcas.shift() });
+    }, { passive: true });
 
-    // Dispara no GTM DataLayer
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'click_whatsapp',
-      page: pagePath
-    });
-  });
+    document.addEventListener('play', function (event) {
+      var v = event.target;
+      if (v.autoplay || v.dataset.medido) return;
+      v.dataset.medido = '1';
+      window.filomenaEvento('video_play', { video_title: (v.currentSrc || '').split('/').pop() });
+    }, true);
+
+    var aoAbrir = function () {
+      marcas = [25, 50, 75];
+      if (document.querySelector('.error-page')) window.filomenaEvento('page_404', { page_origin: document.referrer || 'direto' });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aoAbrir); else aoAbrir();
+    document.addEventListener('astro:after-swap', aoAbrir);
+  })();
 </script>
-

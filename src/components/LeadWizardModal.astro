@@ -1036,7 +1036,17 @@
             }
         }
 
+        const medir = (nome, dados) => window.filomenaEvento?.(nome, { form_name: 'diagnostico_filomena', ...dados });
+        const ETAPAS = ['Prioridade', 'Desafios', 'Faturamento', 'Contato'];
+        let etapaMaxima = 0;
+        const abandonou = () => {
+            if (!modal.classList.contains('active') || form.hidden) return;
+            medir('form_abandon', { step: currentStep, step_name: ETAPAS[currentStep - 1] });
+        };
+        window.addEventListener('pagehide', abandonou);
+
         function openModal() {
+            if (!modal.classList.contains('active')) medir('form_open');
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -1050,6 +1060,7 @@
         }
 
         function closeModal() {
+            abandonou();
             modal.classList.remove('active');
             modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
@@ -1202,7 +1213,13 @@
                 const nextStep = parseInt(btn.dataset.nextStep, 10);
                 const current = nextStep - 1;
                 if (validateStep(current)) {
+                    if (current > etapaMaxima) {
+                        etapaMaxima = current;
+                        medir('form_step', { step: current, step_name: ETAPAS[current - 1] });
+                    }
                     goToStep(nextStep);
+                } else {
+                    medir('form_error', { step: current, error: 'campo_obrigatorio' });
                 }
             });
         });
@@ -1257,9 +1274,13 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            if (!validateStep(TOTAL_STEPS)) return;
+            if (!validateStep(TOTAL_STEPS)) {
+                medir('form_error', { step: TOTAL_STEPS, error: 'campo_obrigatorio' });
+                return;
+            }
 
             const submitBtn = document.getElementById('leadWizardSubmitBtn');
+            const submitHtml = submitBtn?.innerHTML;
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span>Processando envio...</span>';
@@ -1296,40 +1317,10 @@
                 ...utms
             };
 
-            // Eventos de Conversão
+            // Envio Web3Forms: so confirma para a pessoa se o lead chegou de verdade
+            let enviado = false;
             try {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                    event: 'generate_lead',
-                    form_name: 'diagnostico_filomena',
-                    lead_name: nome,
-                    lead_company: empresa,
-                    lead_service: servico,
-                    lead_company_size: porte
-                });
-
-                if (typeof window.gtag === 'function') {
-                    window.gtag('event', 'generate_lead', {
-                        event_category: 'form',
-                        event_label: 'diagnostico_filomena',
-                        value: 1
-                    });
-                }
-
-                if (typeof window.fbq === 'function') {
-                    window.fbq('track', 'Lead', {
-                        content_name: 'diagnostico_filomena',
-                        value: 1,
-                        currency: 'BRL'
-                    });
-                }
-            } catch (trackErr) {
-                console.warn('Rastreamento de conversão:', trackErr);
-            }
-
-            // Envio Web3Forms
-            try {
-                await fetch(FORM_ENDPOINT, {
+                const resposta = await fetch(FORM_ENDPOINT, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1338,8 +1329,34 @@
                     body: JSON.stringify(payload),
                     keepalive: true
                 });
+                enviado = resposta.ok && (await resposta.json()).success !== false;
             } catch (sendErr) {
                 console.warn('Envio do formulário:', sendErr);
+            }
+
+            if (!enviado) {
+                medir('form_error', { step: TOTAL_STEPS, error: 'falha_no_envio' });
+                showError(TOTAL_STEPS, 'Não conseguimos enviar agora. Tente de novo ou ');
+                const link = document.createElement('a');
+                link.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(`Olá! Meu nome é ${nome} (${empresa}). Tentei enviar o diagnóstico pelo site.`)}`;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.style.textDecoration = 'underline';
+                link.textContent = 'fale com a gente no WhatsApp';
+                document.getElementById(`error-step-${TOTAL_STEPS}`)?.append(link, '.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitHtml;
+                }
+                return;
+            }
+
+            // Eventos de conversão, só depois do envio confirmado
+            window.filomenaEvento?.('generate_lead', { form_name: 'diagnostico_filomena', service: servico, company_size: porte }, true);
+            window.fbq?.('track', 'Lead', { content_name: 'diagnostico_filomena', value: 1, currency: 'BRL' });
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = submitHtml;
             }
 
             // EXIBE TELA DE SUCESSO ESTÁTICA COM CSS TOTALMENTE PRESERVADO
