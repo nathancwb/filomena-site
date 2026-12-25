@@ -285,22 +285,9 @@ function initForm() {
 
                     // Dispara eventos de conversão para GA4, GTM e Meta Pixel
                     try {
-                        const formId = form.getAttribute('id') || form.getAttribute('name') || 'formulario_contato';
+                        const formId = form.getAttribute('id') || form.getAttribute('name') || 'formulario_home';
                         
-                        window.dataLayer = window.dataLayer || [];
-                        window.dataLayer.push({
-                            event: 'generate_lead',
-                            form_name: formId,
-                            page: window.location.pathname
-                        });
-
-                        if (window.gtag) {
-                            window.gtag('event', 'generate_lead', {
-                                event_category: 'Formulário',
-                                event_label: window.location.pathname,
-                                value: 1
-                            });
-                        }
+                        window.filomenaEvento && window.filomenaEvento('generate_lead', { form_name: formId });
 
                         if (window.fbq) {
                             window.fbq('track', 'Lead', {
@@ -323,6 +310,7 @@ function initForm() {
                     }, 3000);
                 })
                 .catch(() => {
+                    window.filomenaEvento && window.filomenaEvento('form_error', { form_name: form.id || 'formulario_home', error: 'falha_no_envio' });
                     if (btn) {
                         btn.textContent = 'Erro ao enviar. Tente o WhatsApp';
                         btn.style.background = '#ef4444';

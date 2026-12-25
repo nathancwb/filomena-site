@@ -323,6 +323,7 @@
                 </svg>
                 <span>Seus dados estão protegidos pela LGPD. Sem spam.</span>
             </div>
+            <p class="lead-modal-zap">Prefere conversar? <a href="https://api.whatsapp.com/send?phone=551634154110&text=Ol%C3%A1!%20Estou%20no%20site%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chame no WhatsApp</a></p>
         </form>
 
         <!-- TELA DE SUCESSO (ESTÁTICA, NUNCA DESCONFIGURA O CSS) -->
@@ -968,45 +969,48 @@
     text-decoration: underline;
 }
 
-/* Responsivo Mobile */
+.lead-modal-zap {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.lead-modal-zap a {
+    color: #59266d;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Celular: ocupa a tela inteira, uma pergunta por vez, sem zoom ao digitar */
 @media (max-width: 640px) {
+    #leadWizardModal { padding: 0; align-items: stretch; }
+
     .lead-modal-container {
-        padding: 1.5rem 1.25rem;
-        border-radius: 16px;
-    }
-
-    .lead-step-title {
-        font-size: 1rem;
-    }
-
-    .lead-budget-options {
-        grid-template-columns: 1fr;
-    }
-
-    .lead-quiz-card {
-        padding: 10px 12px;
-        gap: 10px;
-    }
-
-    .lead-card-title {
-        font-size: 0.8rem;
-    }
-
-    .lead-card-desc {
-        font-size: 0.7rem;
-    }
-
-    .lead-step-actions {
-        flex-direction: column-reverse;
-        gap: 0.5rem;
-    }
-
-    .lead-btn-back,
-    .lead-btn-primary,
-    .lead-btn-submit {
+        padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        border-radius: 0;
         width: 100%;
-        justify-content: center;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
     }
+
+    .lead-modal-header { padding-right: 3.25rem; min-height: 44px; display: flex; align-items: center; margin-bottom: 0.5rem; }
+    .lead-modal-badge { font-size: 0.75rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+    .lead-modal-close { width: 44px; height: 44px; top: 1rem; right: 1rem; }
+    .lead-progress-wrapper { margin-bottom: 1.25rem; }
+    .lead-step-num { display: none; }
+    .lead-step-kicker { font-size: 0.8125rem; }
+    .lead-step-title { font-size: 1.375rem; line-height: 1.2; }
+    .lead-step-subtext { font-size: 0.9375rem; }
+    .lead-budget-options { grid-template-columns: 1fr; }
+    .lead-quiz-card { padding: 14px; gap: 12px; min-height: 60px; align-items: center; }
+    .lead-card-title { font-size: 1rem; line-height: 1.25; }
+    .lead-card-desc { display: none; }
+    .lead-modal-form input:not([type="radio"]):not([type="checkbox"]) { font-size: 16px; min-height: 52px; }
+    .lead-step-actions { flex-direction: column-reverse; gap: 0.25rem; }
+    .lead-btn-back, .lead-btn-primary, .lead-btn-submit { width: 100%; min-height: 52px; justify-content: center; font-size: 1rem; }
+    .lead-modal-zap a { display: inline-block; padding: 10px 4px; }
 }
 </style>
 
@@ -1036,7 +1040,17 @@
             }
         }
 
+        const medir = (nome, dados) => window.filomenaEvento?.(nome, { form_name: 'diagnostico_filomena', ...dados });
+        const ETAPAS = ['Prioridade', 'Desafios', 'Faturamento', 'Contato'];
+        let etapaMaxima = 0;
+        const abandonou = () => {
+            if (!modal.classList.contains('active') || form.hidden) return;
+            medir('form_abandon', { step: currentStep, step_name: ETAPAS[currentStep - 1] });
+        };
+        window.addEventListener('pagehide', abandonou);
+
         function openModal() {
+            if (!modal.classList.contains('active')) medir('form_open');
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -1050,6 +1064,7 @@
         }
 
         function closeModal() {
+            abandonou();
             modal.classList.remove('active');
             modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
@@ -1110,8 +1125,11 @@
 
             const activeStepEl = form.querySelector(`.lead-step[data-step="${n}"]`);
             if (activeStepEl) {
+                const caixa = modal.querySelector('.lead-modal-container');
+                if (caixa) caixa.scrollTop = 0;
+                // No celular o foco abriria o teclado por cima da pergunta
                 const input = activeStepEl.querySelector('input:not([type="radio"]):not([type="checkbox"])');
-                if (input) input.focus();
+                if (input && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
             }
         }
 
@@ -1202,7 +1220,13 @@
                 const nextStep = parseInt(btn.dataset.nextStep, 10);
                 const current = nextStep - 1;
                 if (validateStep(current)) {
+                    if (current > etapaMaxima) {
+                        etapaMaxima = current;
+                        medir('form_step', { step: current, step_name: ETAPAS[current - 1] });
+                    }
                     goToStep(nextStep);
+                } else {
+                    medir('form_error', { step: current, error: 'campo_obrigatorio' });
                 }
             });
         });
@@ -1223,8 +1247,18 @@
                 if (input.type === 'radio') {
                     card.closest('.lead-quiz-cards')?.querySelectorAll('.lead-quiz-card').forEach(c => c.classList.remove('selected'));
                     card.classList.add('selected');
+                    const jaEscolhido = input.dataset.escolhido;
                     input.checked = true;
                     clearError(currentStep);
+                    // Pergunta de resposta unica: tocar ja leva para a proxima etapa
+                    if (!jaEscolhido) {
+                        input.dataset.escolhido = '1';
+                        setTimeout(() => {
+                            delete input.dataset.escolhido;
+                            const etapa = card.closest('.lead-step');
+                            if (!etapa.hidden) etapa.querySelector('.lead-btn-next')?.click();
+                        }, 260);
+                    }
                 } else if (input.type === 'checkbox') {
                     setTimeout(() => {
                         card.classList.toggle('selected', input.checked);
@@ -1257,9 +1291,13 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            if (!validateStep(TOTAL_STEPS)) return;
+            if (!validateStep(TOTAL_STEPS)) {
+                medir('form_error', { step: TOTAL_STEPS, error: 'campo_obrigatorio' });
+                return;
+            }
 
             const submitBtn = document.getElementById('leadWizardSubmitBtn');
+            const submitHtml = submitBtn?.innerHTML;
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span>Processando envio...</span>';
@@ -1296,40 +1334,10 @@
                 ...utms
             };
 
-            // Eventos de Conversão
+            // Envio Web3Forms: so confirma para a pessoa se o lead chegou de verdade
+            let enviado = false;
             try {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                    event: 'generate_lead',
-                    form_name: 'diagnostico_filomena',
-                    lead_name: nome,
-                    lead_company: empresa,
-                    lead_service: servico,
-                    lead_company_size: porte
-                });
-
-                if (typeof window.gtag === 'function') {
-                    window.gtag('event', 'generate_lead', {
-                        event_category: 'form',
-                        event_label: 'diagnostico_filomena',
-                        value: 1
-                    });
-                }
-
-                if (typeof window.fbq === 'function') {
-                    window.fbq('track', 'Lead', {
-                        content_name: 'diagnostico_filomena',
-                        value: 1,
-                        currency: 'BRL'
-                    });
-                }
-            } catch (trackErr) {
-                console.warn('Rastreamento de conversão:', trackErr);
-            }
-
-            // Envio Web3Forms
-            try {
-                await fetch(FORM_ENDPOINT, {
+                const resposta = await fetch(FORM_ENDPOINT, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1338,8 +1346,34 @@
                     body: JSON.stringify(payload),
                     keepalive: true
                 });
+                enviado = resposta.ok && (await resposta.json()).success !== false;
             } catch (sendErr) {
                 console.warn('Envio do formulário:', sendErr);
+            }
+
+            if (!enviado) {
+                medir('form_error', { step: TOTAL_STEPS, error: 'falha_no_envio' });
+                showError(TOTAL_STEPS, 'Não conseguimos enviar agora. Tente de novo ou ');
+                const link = document.createElement('a');
+                link.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(`Olá! Meu nome é ${nome} (${empresa}). Tentei enviar o diagnóstico pelo site.`)}`;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.style.textDecoration = 'underline';
+                link.textContent = 'fale com a gente no WhatsApp';
+                document.getElementById(`error-step-${TOTAL_STEPS}`)?.append(link, '.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitHtml;
+                }
+                return;
+            }
+
+            // Eventos de conversão, só depois do envio confirmado
+            window.filomenaEvento?.('generate_lead', { form_name: 'diagnostico_filomena', service: servico, company_size: porte });
+            window.fbq?.('track', 'Lead', { content_name: 'diagnostico_filomena', value: 1, currency: 'BRL' });
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = submitHtml;
             }
 
             // EXIBE TELA DE SUCESSO ESTÁTICA COM CSS TOTALMENTE PRESERVADO
